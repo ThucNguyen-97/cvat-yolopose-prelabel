@@ -1,0 +1,7 @@
+services:
+  prelabel:
+    build: .
+    env_file: .env
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command: ["--task-id", "${TASK_ID}", "--label-person", "${CVAT_LABEL:-person}"]
